@@ -41,6 +41,7 @@ Ordenados por fecha. Cada archivo empieza con la consigna y los casos de prueba.
 ## Documentación
 
 - [`docs/guia-algoritmos-8086.md`](docs/guia-algoritmos-8086.md): los algoritmos que más se repiten (imprimir mensaje, leer dígito, número de dos dígitos, imprimir números de varios dígitos, vectores, ciclos, comparaciones, mayor/menor, burbuja), cada uno con **qué cambiar** y una lista de errores frecuentes.
+- [`docs/referencia-rapida.md`](docs/referencia-rapida.md): tablas de operadores y saltos y los dos algoritmos de impresión de números, para tener a mano.
 - [`docs/pila-push-pop.md`](docs/pila-push-pop.md): cómo funciona `push`/`pop`, con un ejemplo trazado.
 - [`docs/tips-catedra.txt`](docs/tips-catedra.txt): tips sobre practicar sin librerías y esquemas de mayor/menor y burbuja.
 
