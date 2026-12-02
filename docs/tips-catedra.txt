@@ -1,0 +1,229 @@
+
+TIPS ANTES DE PRACTICAR ESTE TEMA
+Acostumbrarse a practicar sin las librerías emu8086, ya que en la ultima mesa todo pedía sin librerías.
+No podras usar el print, printn, prin_num, scan_num, etc
+Aca te dejo las formas de replicarlos usando solo interrupciones
+scan_num
+print_num
+printn
+print
+add numero, 30h
+mov ah, 2
+mov dl, numero    
+ int 21h                 ;imprime el numero en caracter ascii, por eso le sumamos 30h
+mov ah, 1
+ int 21h           ;ingresa un numero en caracter ascii, por eso le restamos 30h
+ sub al, 30h
+mov ah, 2
+mov dl, 13          ;imprime tecla enter
+int 21h
+
+mov ah, 2
+mov dl, 0Ah       ;imprimir salto de linea
+int 21h
+msg db 'hola $'
+
+mov dx, offset msg
+mov ah, 9                   ;imprime lo que hay en dx, es necesario el $
+int 21h
+esto tiene un problema, solo imprimis numeros de un digito. Que pasa si quiero imprimir numeros de dos digitos? o tres? o si no se cuantos digitos tiene porque es el resultado de una operacion y quiero imprimirla?
+Bueno acá tenes la solucion en un mini algoritmo:
+Mini algoritmos que resuelven determinada consigna
+mov ax, 0
+mov ax, numero
+mov bx, 10
+mov cx, 0
+
+dividir:
+
+mov dx, 0
+div bx
+
+push dx
+inc cx
+
+cmp ax, 0
+jne dividir
+
+imprimir:
+
+pop dx
+add dl, 30h
+mov ah, 2
+int 21h
+
+loop imprimir
+si trabajas con bytes, osea DB, recomiendo que al numero lo definas como palabra, osea dw, ya que si esta definido como byte, solo puede almacenar valores hasta 255 decimal... si queres imprimir el numero 400 por ejemplo no puede, en cambio si es dw puede hasta 65 y pico mil
+Si te piden buscar el menor o mayor
+si te piden ordenar un arreglo
+BUSCAR MAYOR Y MENOR
+menor   db ?
+mayor   db ?
+
+.code
+; apuntar al arreglo
+mov bx, offset numeros
+
+; inicializar con el primer elemento
+mov al, [bx]
+mov menor, al
+mov mayor, al
+
+; recorrer los restantes (n-1)
+inc bx
+mov cx, n-1
+
+recorrer:
+    mov al, [bx]
+
+    ; ---- actualizar menor ----
+    cmp al, menor
+    jae no_menor
+    mov menor, al
+no_menor:
+
+    ; ---- actualizar mayor ----
+    cmp al, mayor
+    jbe no_mayor
+    mov mayor, al
+no_mayor:
+
+    inc bx
+loop recorrer
+BUBBLE SORT
+
+Si hay n elementos, se hacen n-1 pasadas
+
+mov si, n-1
+
+pasada_externa:
+    mov bx, offset numeros
+    mov cx, n-1
+
+pasada_interna:
+    mov al, [bx]
+    mov dl, [bx+1]
+
+    cmp al, dl
+
+    ; DESCENDENTE
+    jae no_cambia
+
+    ; ASCENDENTE
+    jbe no_cambia
+
+    mov [bx], dl
+    mov [bx+1], al
+
+no_cambia:
+    inc bx
+    loop pasada_interna
+
+dec si
+jnz pasada_externa
+BUSCAR MENOR
+
+mov bx, offset arreglo
+mov al, [bx]
+mov menor, al
+mov cx, n
+
+buscar_menor:
+
+mov al, [bx]
+mov dl, menor
+
+cmp al, dl
+jae no_cambia
+mov menor, al
+
+no_cambia:
+inc bx
+loop buscar_menor
+BUSCAR MAYOR
+
+mov bx, offset arreglo
+mov al, [bx]
+mov mayor, al
+mov cx, n
+
+buscar_mayor:
+
+mov al, [bx]
+mov dl, mayor
+
+cmp al, dl
+jbe no_cambia
+mov mayor, al
+
+no_cambia:
+inc bx
+loop buscar_mayor
+BUSCAR MAYOR Y SEGUNDO MAYOR
+mayor db 0
+segundo db 0
+
+mov bx, offset numeros
+mov cx, 7
+
+recorrer:
+
+mov al, [bx]
+
+cmp al, mayor
+jbe verificar_segundo
+
+; nuevo mayor
+mov dl, mayor
+mov segundo, dl
+mov mayor, al
+jmp continuar
+
+verificar_segundo:
+
+cmp al, segundo
+jbe continuar
+
+mov segundo, al
+
+continuar:
+
+inc bx
+loop recorrer
+BUSCAR MENOR Y SEGUNDO MENOR
+menor          db 9
+segundo_menor  db 9
+
+.code
+mov bx, offset numeros
+mov cx, 7
+
+recorrer:
+    mov al, [bx]
+
+    ; ¿x < menor?
+    cmp al, menor
+    jae ver_segundo          ; si x >= menor, no cambia menor
+
+    ; nuevo menor: segundo = menor, menor = x
+    mov dl, menor
+    mov segundo_menor, dl
+    mov menor, al
+    jmp seguir
+
+ver_segundo:
+    ; ¿x < segundo_menor?
+    cmp al, segundo_menor
+    jae seguir               ; si x >= segundo, no cambia
+    mov segundo_menor, al
+
+seguir:
+    inc bx
+loop recorrer
+
+hlt
+si eso no te importa y queres imprimir numeros hasta 255 bueno solo cambia las dos lineas de arriba:
+mov ax, 0
+mov ax, numero        lo cambias por
+mov ah, 0
+mov al, numero
