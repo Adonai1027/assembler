@@ -1,5 +1,5 @@
 ; ============================================================
-; EJERCICIO 06 - Productoria de los mayores a 5
+; PRACTICA - Productoria de los mayores a 5
 ; ------------------------------------------------------------
 ; Consigna (Pregunta 3, 4,00 puntos):
 ;   Realizar un programa assembler para arquitectura 8086 que,

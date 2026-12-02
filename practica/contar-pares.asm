@@ -1,5 +1,5 @@
 ; ============================================================
-; EJERCICIO 01 - Contar pares en un vector
+; PRACTICA - Contar pares en un vector
 ; ------------------------------------------------------------
 ; Consigna (practica propia, calentamiento):
 ;   Dado el vector  vec db 10,21,2,200,35,44,21,9,11,22
