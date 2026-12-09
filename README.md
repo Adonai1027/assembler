@@ -28,6 +28,7 @@ Ordenados por fecha. Cada archivo empieza con la consigna y los casos de prueba.
 | 19/02/2026 | [`2026-02-19-diez-digitos.asm`](modelos/2026-02-19-diez-digitos.asm) | 10 dígitos: máximo, cantidad de pares y suma |
 | 26/02/2026 | [`2026-02-26-registro-notas.asm`](modelos/2026-02-26-registro-notas.asm) | 8 notas: promedio, aprobados, nota más baja |
 | 05/03/2026 | [`2026-03-05-numeros-objetivo.asm`](modelos/2026-03-05-numeros-objetivo.asm) | 5 números de dos dígitos + objetivo: suma de los distintos |
+| xx/06/2026 | [`2026-06-xx-palindromo.asm`](modelos/2026-06-xx-palindromo.asm) | Verificar si una cadena ingresada es palíndromo |
 | 20/10/2026 | [`2026-10-20-suma-resta-digitos.asm`](modelos/2026-10-20-suma-resta-digitos.asm) | Dígitos consecutivos hasta `+` o `-`: suma o resta |
 
 ## Práctica
